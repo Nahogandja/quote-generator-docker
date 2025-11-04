@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>💡 Motivational Quote</h1>
+    <div class="quote-box">
+      <p id="quote">Click the button to get inspired ✨</p>
+    </div>
+    <button onclick="fetchQuote()">Get Quote</button>
+  </div>
+
+<script>
+    async function fetchQuote() {
+        try {
+            // Now using relative path that goes through Nginx proxy
+            const response = await fetch('/api/quote');
+            const data = await response.json();
+            document.getElementById("quote").textContent = data.quote;
+        } catch (error) {
+            document.getElementById("quote").textContent = "⚠️ Failed to fetch quote!";
+        }
+    }
+    window.onload = fetchQuote;
+</script>
+
+</body>
+</html>
